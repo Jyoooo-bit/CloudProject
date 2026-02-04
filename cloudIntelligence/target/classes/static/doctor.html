@@ -1,0 +1,18 @@
+<h2>Doctor Dashboard</h2>
+<input type="text" id="docName" placeholder="Doctor Name">
+<button onclick="load()">Load Records</button>
+
+<ul id="list"></ul>
+
+<script>
+function load(){
+fetch("/records/dashboard/doctor/"+docName.value)
+.then(res=>res.json())
+.then(data=>{
+    list.innerHTML="";
+    data.forEach(r=>{
+        list.innerHTML += `<li>${r.diagnosis} - ${r.prescription}</li>`
+    })
+})
+}
+</script>
